@@ -1,0 +1,27 @@
+version: v1
+
+plugins:
+  - plugin: go
+    out: api/user/gen
+    opt:
+      - paths=source_relative
+
+  - plugin: go-grpc
+    out: api/user/gen
+    opt:
+      - paths=source_relative
+
+  - plugin: grpc-gateway
+    out: api/user/gen
+    opt:
+      - paths=source_relative
+
+  - plugin: openapiv2
+    out: api/user/gen
+    opt:
+      - allow_delete_body=true
+
+  - plugin: validate
+    out: api/user/gen
+    opt:
+      - lang=go

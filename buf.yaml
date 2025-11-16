@@ -1,0 +1,14 @@
+version: v1
+
+# 模块名字，随便写一个，后面要发布到 buf.build 再改成正式名字也行
+#name: buf.build/jims1001/pauth
+deps:
+  - buf.build/googleapis/googleapis
+  - buf.build/envoyproxy/protoc-gen-validate
+lint:
+  use:
+    - DEFAULT
+
+breaking:
+  use:
+    - FILE

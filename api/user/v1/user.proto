@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+//package api.user.v1;
+package  api.user.v1;
+// ⭐ Go 代码生成路径（必须与仓库路径一致）
+option go_package = "github.com/jims1001/PAuth/api/user/gen/userpb;userpb";
+
+// ⭐ HTTP 注解与验证规则
+import "google/api/annotations.proto";
+import "validate/validate.proto";
+
+// -------------------------------
+// User Object
+// -------------------------------
+message User {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+  bool disabled = 4;
+}
+
+// -------------------------------
+// Requests
+// -------------------------------
+message CreateUserRequest {
+  string email = 1 [(validate.rules).string = {email: true}];
+  string name = 2 [(validate.rules).string = {min_len: 1, max_len: 50}];
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message GetUserRequest {
+  string id = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+// -------------------------------
+// Service
+// -------------------------------
+service UserService {
+  // 创建用户
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {
+    option (google.api.http) = {
+      post: "/v1/users"
+      body: "*"
+    };
+  }
+
+  // 获取用户
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {
+      get: "/v1/users/{id}"
+    };
+  }
+}
